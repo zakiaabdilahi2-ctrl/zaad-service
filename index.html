@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAAD Service Web App</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #eef3f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+header {
+  background: #008c50;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+}
+
+header p {
+  margin-top: 10px;
+}
+
+.content {
+  padding: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+.login-box {
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #008c50;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: #008c50;
+  color: white;
+}
+
+.balance {
+  background: #e5f6ec;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.balance p {
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.balance h2 {
+  color: #008c50;
+  font-size: 34px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.menu {
+  display: grid;
+  gap: 15px;
+}
+
+.menu button {
+  padding: 20px;
+  text-align: left;
+  background: #f0f7f3;
+  color: #087b49;
+}
+
+.form-section {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.form-section h3 {
+  color: #008c50;
+  margin-bottom: 15px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: #008c50;
+  color: white;
+}
+
+.back-btn {
+  background: #777;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 25px;
+  background: #dc3545;
+  color: white;
+}
+
+#message, #loginMessage {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.history {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #ddd;
+}
+
+.history h3 {
+  margin-bottom: 15px;
+}
+
+.history p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #555;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <h1>ZAAD</h1>
+  <p>Welcome to ZAAD Service</p>
+</header>
+
+<!-- LOGIN -->
+
+<div class="content" id="loginPage">
+
+  <div class="login-box">
+    <h2>Welcome Back!</h2>
+    <p>Login to your ZAAD account</p>
+
+    <input type="tel" id="loginPhone"
+      placeholder="Enter Phone Number">
+
+    <input type="password" id="loginPin"
+      placeholder="Enter 4-digit PIN"
+      maxlength="4" inputmode="numeric">
+
+    <button class="login-btn" onclick="login()">
+      Login
+    </button>
+
+    <p id="loginMessage"></p>
+  </div>
+
+</div>
+
+<!-- MAIN APP -->
+
+<div class="content hidden" id="mainPage">
+
+  <h3 id="welcomeUser" style="margin-bottom:20px;">
+    Welcome!
+  </h3>
+
+  <div class="balance">
+    <p>Your Account Balance</p>
+    <h2 id="balance">$100.00</h2>
+  </div>
+
+  <h3 class="section-title">Choose Your Service</h3>
+
+  <div class="menu">
+
+    <button onclick="checkBalance()">
+      💰 1. Check Balance
+    </button>
+
+    <button onclick="showSection('sendSection')">
+      📤 2. Send Money
+    </button>
+
+    <button onclick="showSection('otherSection')">
+      ⚙️ 3. Other Options
+    </button>
+
+  </div>
+
+  <!-- SEND MONEY -->
+
+  <div class="form-section" id="sendSection">
+
+    <h3>Send Money</h3>
+
+    <input type="tel" id="phone"
+      placeholder="Enter receiver phone number">
+
+    <input type="number" id="amount"
+      placeholder="Enter amount ($)"
+      min="0.01" step="0.01">
+
+    <button class="action-btn" onclick="sendMoney()">
+      Send Money
+    </button>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+
+  </div>
+
+  <!-- OTHER OPTIONS -->
+
+  <div class="form-section" id="otherSection">
+
+    <h3>Other Options</h3>
+
+    <button class="action-btn"
+      onclick="showMessage('Your transaction information is below.')">
+      Transaction Information
+    </button>
+
+    <button class="action-btn"
+      onclick="showMessage('Customer Service Demo')">
+      Customer Service
+    </button>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+
+  </div>
+
+  <p id="message"></p>
+
+  <!-- TRANSACTION HISTORY -->
+
+  <div class="history">
+    <h3>Recent Transactions</h3>
+
+    <div id="transactions">
+      <p>No transactions yet.</p>
+    </div>
+  </div>
+
+  <button class="logout-btn" onclick="logout()">
+    Logout
+  </button>
+
+</div>
+
+<footer>
+  ZAAD Service Web App | Demo Project
+</footer>
+
+</div>
+
+<script>
+
+// LOGIN
+
+function login() {
+  const phone = document.getElementById("loginPhone").value.trim();
+  const pin = document.getElementById("loginPin").value.trim();
+
+  if (!/^\+?[0-9]{6,15}$/.test(phone)) {
+    document.getElementById("loginMessage").textContent =
+      "Please enter a valid phone number.";
+    return;
+  }
+
+  if (!/^[0-9]{4}$/.test(pin)) {
+    document.getElementById("loginMessage").textContent =
+      "PIN must contain exactly 4 digits.";
+    return;
+  }
+
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("mainPage").classList.remove("hidden");
+
+  document.getElementById("welcomeUser").textContent =
+    "Welcome! " + phone;
+
+  updateBalance();
+  displayTransactions();
+}
+
+// LOGOUT
+
+function logout() {
+  document.getElementById("mainPage").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+
+  document.getElementById("loginPin").value = "";
+  document.getElementById("loginMessage").textContent = "";
+  document.getElementById("message").textContent = "";
+
+  goBack();
+}
+
+// LOCAL STORAGE
+
+let savedBalance = localStorage.getItem("zaadBalance");
+
+let balance = savedBalance === null
+  ? 100
+  : Number(savedBalance);
+
+let transactions = JSON.parse(
+  localStorage.getItem("zaadTransactions") || "[]"
+);
+
+function updateBalance() {
+  document.getElementById("balance").textContent =
+    "$" + balance.toFixed(2);
+
+  localStorage.setItem("zaadBalance", balance);
+}
+
+// CHECK BALANCE
+
+function checkBalance() {
+  document.getElementById("message").textContent =
+    "Your balance is $" + balance.toFixed(2);
+}
+
+// SHOW SERVICES
+
+function showSection(id) {
+  document.querySelectorAll(".form-section").forEach(section => {
+    section.style.display = "none";
+  });
+
+  document.getElementById(id).style.display = "block";
+  document.getElementById("message").textContent = "";
+}
+
+function goBack() {
+  document.querySelectorAll(".form-section").forEach(section => {
+    section.style.display = "none";
+  });
+}
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
+
+// SEND MONEY
+
+function sendMoney() {
+  const phone = document.getElementById("phone").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!/^\+?[0-9]{6,15}$/.test(phone)) {
+    showMessage("Enter a valid phone number.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showMessage("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > balance) {
+    showMessage("Insufficient balance!");
+    return;
+  }
+
+  balance -= amount;
+
+  transactions.unshift({
+    phone: phone,
+    amount: amount,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "zaadTransactions",
+    JSON.stringify(transactions)
+  );
+
+  updateBalance();
+  displayTransactions();
+
+  showMessage("Money sent successfully! (Demo)");
+
+  document.getElementById("phone").value = "";
+  document.getElementById("amount").value = "";
+}
+
+// TRANSACTION HISTORY
+
+function displayTransactions() {
+  const container = document.getElementById("transactions");
+
+  container.innerHTML = "";
+
+  if (transactions.length === 0) {
+    container.innerHTML = "<p>No transactions yet.</p>";
+    return;
+  }
+
+  transactions.forEach(transaction => {
+    const item = document.createElement("p");
+
+    item.textContent =
+      "Sent $" + transaction.amount.toFixed(2) +
+      " to " + transaction.phone +
+      " | " + transaction.date;
+
+    container.appendChild(item);
+  });
+}
+
+updateBalance();
+
+</script>
+
+</body>
+</html>
