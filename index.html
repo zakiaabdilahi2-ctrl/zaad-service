@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAAD Service Web App</title>
+<title>ZAAD Service App</title>
 
 <style>
 * {
@@ -16,43 +16,65 @@
 body {
   background: #eef3f0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   padding: 20px;
 }
 
 .app {
-  width: 100%;
-  max-width: 430px;
+  max-width: 480px;
+  margin: auto;
   background: white;
-  border-radius: 25px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 30px #0002;
 }
 
 header {
   background: #008c50;
   color: white;
-  padding: 30px 20px;
   text-align: center;
+  padding: 25px;
 }
 
 header h1 {
-  font-size: 36px;
-  letter-spacing: 3px;
+  font-size: 38px;
+  letter-spacing: 4px;
 }
 
 header p {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .content {
-  padding: 30px;
+  padding: 25px;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.login-btn, .action-btn {
+  background: #008c50;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .login-box {
@@ -64,78 +86,45 @@ header p {
   margin-bottom: 10px;
 }
 
-.login-box p {
-  color: #777;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-button:hover {
-  opacity: 0.85;
-}
-
-.login-btn {
-  width: 100%;
-  padding: 15px;
-  background: #008c50;
-  color: white;
-}
-
 .balance {
   background: #e5f6ec;
   padding: 25px;
-  border-radius: 18px;
   text-align: center;
-  margin-bottom: 30px;
-}
-
-.balance p {
-  margin-bottom: 12px;
-  color: #555;
+  border-radius: 15px;
+  margin-bottom: 25px;
 }
 
 .balance h2 {
   color: #008c50;
-  font-size: 34px;
+  font-size: 35px;
+  margin-top: 10px;
 }
 
 .section-title {
-  margin-bottom: 20px;
+  margin: 20px 0 15px;
+  color: #087b49;
 }
 
 .menu {
   display: grid;
-  gap: 15px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .menu button {
-  padding: 20px;
-  text-align: left;
-  background: #f0f7f3;
+  background: #eff8f2;
   color: #087b49;
+  min-height: 85px;
+}
+
+.menu button:hover {
+  background: #d9f1e2;
 }
 
 .form-section {
   display: none;
   margin-top: 25px;
-  padding: 20px;
+  padding: 18px;
   border: 1px solid #ddd;
   border-radius: 12px;
 }
@@ -145,48 +134,33 @@ button:hover {
   margin-bottom: 15px;
 }
 
-.action-btn {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  background: #008c50;
-  color: white;
-}
-
 .back-btn {
   background: #777;
+  color: white;
 }
 
 .logout-btn {
   width: 100%;
-  padding: 13px;
-  margin-top: 25px;
   background: #dc3545;
   color: white;
+  margin-top: 25px;
 }
 
 #message, #loginMessage {
   margin-top: 15px;
   text-align: center;
-  font-size: 14px;
   font-weight: bold;
+  color: #087b49;
 }
 
 .history {
-  margin-top: 35px;
-  padding-top: 25px;
-  border-top: 1px solid #ddd;
-}
-
-.history h3 {
-  margin-bottom: 15px;
+  margin-top: 20px;
 }
 
 .history p {
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #eee;
   font-size: 13px;
-  color: #555;
 }
 
 footer {
@@ -207,20 +181,19 @@ footer {
   <p>Welcome to ZAAD Service</p>
 </header>
 
-<!-- LOGIN -->
+<!-- 1. LOGIN -->
 
 <div class="content" id="loginPage">
-
   <div class="login-box">
     <h2>Welcome Back!</h2>
-    <p>Login to your ZAAD account</p>
+    <p>Login to your ZAAD Account</p>
 
     <input type="tel" id="loginPhone"
       placeholder="Enter Phone Number">
 
     <input type="password" id="loginPin"
       placeholder="Enter 4-digit PIN"
-      maxlength="4" inputmode="numeric">
+      maxlength="4">
 
     <button class="login-btn" onclick="login()">
       Login
@@ -228,16 +201,17 @@ footer {
 
     <p id="loginMessage"></p>
   </div>
-
 </div>
 
-<!-- MAIN APP -->
+<!-- MAIN WEBSITE -->
 
 <div class="content hidden" id="mainPage">
 
-  <h3 id="welcomeUser" style="margin-bottom:20px;">
-    Welcome!
-  </h3>
+  <h3 id="welcomeUser">Welcome!</h3>
+
+  <!-- 2. DASHBOARD -->
+
+  <h3 class="section-title">Dashboard</h3>
 
   <div class="balance">
     <p>Your Account Balance</p>
@@ -247,33 +221,56 @@ footer {
   <h3 class="section-title">Choose Your Service</h3>
 
   <div class="menu">
-
-    <button onclick="checkBalance()">
-      💰 1. Check Balance
+    <button onclick="openSection('balanceSection')">
+      💰 3. Check Balance
     </button>
 
-    <button onclick="showSection('sendSection')">
-      📤 2. Send Money
+    <button onclick="openSection('sendSection')">
+      📤 4. Send Money
     </button>
 
-    <button onclick="showSection('otherSection')">
-      ⚙️ 3. Other Options
+    <button onclick="openSection('receiveSection')">
+      📥 5. Receive Money
     </button>
 
+    <button onclick="openSection('airtimeSection')">
+      📱 6. Buy Airtime
+    </button>
+
+    <button onclick="openSection('historySection')">
+      📋 7. Transaction History
+    </button>
+
+    <button onclick="openSection('otherSection')">
+      ⚙️ 8. Other Services
+    </button>
+
+    <button onclick="openSection('supportSection')">
+      ☎️ 9. Customer Service
+    </button>
   </div>
 
-  <!-- SEND MONEY -->
+  <!-- 3. CHECK BALANCE -->
+
+  <div class="form-section" id="balanceSection">
+    <h3>Check Balance</h3>
+    <p>Your available balance:</p>
+    <h2 id="balanceDetails">$100.00</h2>
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+  </div>
+
+  <!-- 4. SEND MONEY -->
 
   <div class="form-section" id="sendSection">
-
     <h3>Send Money</h3>
 
-    <input type="tel" id="phone"
-      placeholder="Enter receiver phone number">
+    <input type="tel" id="sendPhone"
+      placeholder="Receiver Phone Number">
 
-    <input type="number" id="amount"
-      placeholder="Enter amount ($)"
-      min="0.01" step="0.01">
+    <input type="number" id="sendAmount"
+      placeholder="Amount ($)" min="0.01">
 
     <button class="action-btn" onclick="sendMoney()">
       Send Money
@@ -282,42 +279,104 @@ footer {
     <button class="action-btn back-btn" onclick="goBack()">
       Back
     </button>
-
   </div>
 
-  <!-- OTHER OPTIONS -->
+  <!-- 5. RECEIVE MONEY -->
 
-  <div class="form-section" id="otherSection">
+  <div class="form-section" id="receiveSection">
+    <h3>Receive Money</h3>
 
-    <h3>Other Options</h3>
+    <p>Enter an amount to simulate receiving money.</p>
 
-    <button class="action-btn"
-      onclick="showMessage('Your transaction information is below.')">
-      Transaction Information
-    </button>
+    <input type="number" id="receiveAmount"
+      placeholder="Amount ($)" min="0.01">
 
-    <button class="action-btn"
-      onclick="showMessage('Customer Service Demo')">
-      Customer Service
+    <button class="action-btn" onclick="receiveMoney()">
+      Receive Money
     </button>
 
     <button class="action-btn back-btn" onclick="goBack()">
       Back
     </button>
-
   </div>
 
-  <p id="message"></p>
+  <!-- 6. BUY AIRTIME -->
 
-  <!-- TRANSACTION HISTORY -->
+  <div class="form-section" id="airtimeSection">
+    <h3>Buy Airtime</h3>
 
-  <div class="history">
-    <h3>Recent Transactions</h3>
+    <input type="tel" id="airtimePhone"
+      placeholder="Phone Number">
+
+    <input type="number" id="airtimeAmount"
+      placeholder="Airtime Amount ($)" min="0.01">
+
+    <button class="action-btn" onclick="buyAirtime()">
+      Buy Airtime
+    </button>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+  </div>
+
+  <!-- 7. TRANSACTION HISTORY -->
+
+  <div class="form-section" id="historySection">
+    <h3>Transaction History</h3>
 
     <div id="transactions">
       <p>No transactions yet.</p>
     </div>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
   </div>
+
+  <!-- 8. OTHER SERVICES -->
+
+  <div class="form-section" id="otherSection">
+    <h3>Other Services</h3>
+
+    <button class="action-btn"
+      onclick="showMessage('Other services - Demo')">
+      Other Services
+    </button>
+
+    <button class="action-btn"
+      onclick="showMessage('Payment services - Demo')">
+      Payments
+    </button>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+  </div>
+
+  <!-- 9. CUSTOMER SERVICE -->
+
+  <div class="form-section" id="supportSection">
+    <h3>Customer Service</h3>
+
+    <p>How can we help you?</p>
+
+    <input type="text" id="supportName"
+      placeholder="Your Name">
+
+    <textarea id="supportMessage"
+      placeholder="Write your message"></textarea>
+
+    <button class="action-btn" onclick="sendSupport()">
+      Submit Message
+    </button>
+
+    <button class="action-btn back-btn" onclick="goBack()">
+      Back
+    </button>
+  </div>
+
+  <p id="message"></p>
 
   <button class="logout-btn" onclick="logout()">
     Logout
@@ -333,6 +392,28 @@ footer {
 
 <script>
 
+// SAVED DATA
+
+let balance = Number(
+  localStorage.getItem("zaadBalance") ?? 100
+);
+
+let transactions = JSON.parse(
+  localStorage.getItem("zaadTransactions") || "[]"
+);
+
+// UPDATE BALANCE
+
+function updateBalance() {
+  document.getElementById("balance").textContent =
+    "$" + balance.toFixed(2);
+
+  document.getElementById("balanceDetails").textContent =
+    "$" + balance.toFixed(2);
+
+  localStorage.setItem("zaadBalance", balance);
+}
+
 // LOGIN
 
 function login() {
@@ -341,13 +422,13 @@ function login() {
 
   if (!/^\+?[0-9]{6,15}$/.test(phone)) {
     document.getElementById("loginMessage").textContent =
-      "Please enter a valid phone number.";
+      "Enter a valid phone number.";
     return;
   }
 
   if (!/^[0-9]{4}$/.test(pin)) {
     document.getElementById("loginMessage").textContent =
-      "PIN must contain exactly 4 digits.";
+      "PIN must contain 4 digits.";
     return;
   }
 
@@ -374,58 +455,65 @@ function logout() {
   goBack();
 }
 
-// LOCAL STORAGE
+// OPEN SECTION
 
-let savedBalance = localStorage.getItem("zaadBalance");
-
-let balance = savedBalance === null
-  ? 100
-  : Number(savedBalance);
-
-let transactions = JSON.parse(
-  localStorage.getItem("zaadTransactions") || "[]"
-);
-
-function updateBalance() {
-  document.getElementById("balance").textContent =
-    "$" + balance.toFixed(2);
-
-  localStorage.setItem("zaadBalance", balance);
-}
-
-// CHECK BALANCE
-
-function checkBalance() {
-  document.getElementById("message").textContent =
-    "Your balance is $" + balance.toFixed(2);
-}
-
-// SHOW SERVICES
-
-function showSection(id) {
+function openSection(id) {
   document.querySelectorAll(".form-section").forEach(section => {
     section.style.display = "none";
   });
 
   document.getElementById(id).style.display = "block";
+
   document.getElementById("message").textContent = "";
+
+  if (id === "balanceSection") {
+    updateBalance();
+  }
+
+  if (id === "historySection") {
+    displayTransactions();
+  }
 }
+
+// BACK
 
 function goBack() {
   document.querySelectorAll(".form-section").forEach(section => {
     section.style.display = "none";
   });
+
+  document.getElementById("message").textContent = "";
 }
+
+// SHOW MESSAGE
 
 function showMessage(text) {
   document.getElementById("message").textContent = text;
 }
 
+// SAVE TRANSACTION
+
+function saveTransaction(type, phone, amount) {
+  transactions.unshift({
+    type: type,
+    phone: phone,
+    amount: amount,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "zaadTransactions",
+    JSON.stringify(transactions)
+  );
+
+  displayTransactions();
+}
+
 // SEND MONEY
 
 function sendMoney() {
-  const phone = document.getElementById("phone").value.trim();
-  const amount = Number(document.getElementById("amount").value);
+  const phone = document.getElementById("sendPhone").value.trim();
+  const amount = Number(document.getElementById("sendAmount").value);
 
   if (!/^\+?[0-9]{6,15}$/.test(phone)) {
     showMessage("Enter a valid phone number.");
@@ -444,27 +532,72 @@ function sendMoney() {
 
   balance -= amount;
 
-  transactions.unshift({
-    phone: phone,
-    amount: amount,
-    date: new Date().toLocaleString()
-  });
-
-  localStorage.setItem(
-    "zaadTransactions",
-    JSON.stringify(transactions)
-  );
-
+  saveTransaction("Sent", phone, amount);
   updateBalance();
-  displayTransactions();
 
   showMessage("Money sent successfully! (Demo)");
 
-  document.getElementById("phone").value = "";
-  document.getElementById("amount").value = "";
+  document.getElementById("sendPhone").value = "";
+  document.getElementById("sendAmount").value = "";
 }
 
-// TRANSACTION HISTORY
+// RECEIVE MONEY
+
+function receiveMoney() {
+  const amount = Number(
+    document.getElementById("receiveAmount").value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showMessage("Enter a valid amount.");
+    return;
+  }
+
+  balance += amount;
+
+  saveTransaction("Received", "My Account", amount);
+  updateBalance();
+
+  showMessage("Money received successfully! (Demo)");
+
+  document.getElementById("receiveAmount").value = "";
+}
+
+// BUY AIRTIME
+
+function buyAirtime() {
+  const phone = document.getElementById("airtimePhone").value.trim();
+  const amount = Number(
+    document.getElementById("airtimeAmount").value
+  );
+
+  if (!/^\+?[0-9]{6,15}$/.test(phone)) {
+    showMessage("Enter a valid phone number.");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showMessage("Enter a valid amount.");
+    return;
+  }
+
+  if (amount > balance) {
+    showMessage("Insufficient balance!");
+    return;
+  }
+
+  balance -= amount;
+
+  saveTransaction("Airtime", phone, amount);
+  updateBalance();
+
+  showMessage("Airtime purchased successfully! (Demo)");
+
+  document.getElementById("airtimePhone").value = "";
+  document.getElementById("airtimeAmount").value = "";
+}
+
+// DISPLAY TRANSACTIONS
 
 function displayTransactions() {
   const container = document.getElementById("transactions");
@@ -480,13 +613,33 @@ function displayTransactions() {
     const item = document.createElement("p");
 
     item.textContent =
-      "Sent $" + transaction.amount.toFixed(2) +
-      " to " + transaction.phone +
+      transaction.type + " $" +
+      Number(transaction.amount).toFixed(2) +
+      " - " + transaction.phone +
       " | " + transaction.date;
 
     container.appendChild(item);
   });
 }
+
+// CUSTOMER SUPPORT
+
+function sendSupport() {
+  const name = document.getElementById("supportName").value.trim();
+  const message = document.getElementById("supportMessage").value.trim();
+
+  if (!name || !message) {
+    showMessage("Please complete all fields.");
+    return;
+  }
+
+  showMessage("Your message has been received! (Demo)");
+
+  document.getElementById("supportName").value = "";
+  document.getElementById("supportMessage").value = "";
+}
+
+// INITIALIZE
 
 updateBalance();
 
