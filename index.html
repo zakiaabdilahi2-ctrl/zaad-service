@@ -1,523 +1,642 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAAD Service</title>
+<title>ZAAD SERVICES</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#e5f5e9,#c8e8d3);
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg,#e8f7ed,#c8e9d3);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+.app{width:100%;max-width:390px;text-align:center}
+.logo{font-size:32px;font-weight:bold;color:#078b43;letter-spacing:3px}
+.tagline{color:#52745e;margin:6px 0 20px}
+.phone{
+  background:#171717;
+  padding:12px;
+  border-radius:35px;
+  box-shadow:0 15px 40px #0004;
 }
-
-.container {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
+.screen{
+  background:#555;
+  color:white;
+  min-height:620px;
+  border-radius:24px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
-
-.logo {
-  color: #078b43;
-  font-size: 34px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 5px;
+.status{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  font-size:13px;
 }
-
-.subtitle {
-  color: #557363;
-  margin-bottom: 20px;
+.display{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px 15px;
 }
-
-.phone {
-  background: #151515;
-  padding: 13px;
-  border-radius: 38px;
-  box-shadow: 0 20px 50px #0004;
-  max-width: 340px;
-  margin: auto;
+.dialog{
+  width:100%;
+  max-width:310px;
+  text-align:center;
+  white-space:pre-line;
+  line-height:1.65;
+  font-size:18px;
 }
-
-.speaker {
-  width: 75px;
-  height: 7px;
-  background: #555;
-  border-radius: 20px;
-  margin: 3px auto 13px;
+.dialog h3{
+  font-size:19px;
+  font-weight:normal;
+  margin-bottom:12px;
 }
-
-.screen {
-  background: #fff;
-  min-height: 480px;
-  border-radius: 25px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+.dialog input{
+  width:90%;
+  padding:12px;
+  margin-top:18px;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid white;
+  color:white;
+  text-align:center;
+  font-size:19px;
+  outline:none;
 }
-
-.status {
-  background: #078b43;
-  color: white;
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
+.dialog input::placeholder{color:#ddd}
+.buttons{
+  display:flex;
+  gap:10px;
+  padding:12px;
+  margin-top:auto;
 }
-
-.screen-header {
-  padding: 18px;
-  color: #078b43;
-  font-weight: bold;
-  font-size: 23px;
+.buttons button{
+  width:50%;
+  border:0;
+  border-radius:7px;
+  padding:16px 5px;
+  font-size:18px;
+  cursor:pointer;
 }
-
-.screen-content {
-  padding: 18px;
-  text-align: left;
-  flex: 1;
+.dismiss{background:white;color:#111}
+.reply{background:#050505;color:white}
+.keypad{
+  display:none;
+  padding:15px;
+  background:#555;
 }
-
-.welcome {
-  font-size: 19px;
-  font-weight: bold;
-  margin-bottom: 12px;
-  color: #087d3e;
+.dialinput{
+  width:100%;
+  padding:15px;
+  font-size:25px;
+  text-align:center;
+  border:0;
+  border-bottom:1px solid white;
+  background:transparent;
+  color:white;
+  margin-bottom:15px;
 }
-
-.balance {
-  background: #e9f8ef;
-  border-radius: 13px;
-  padding: 18px;
-  margin-bottom: 18px;
+.dialinput::placeholder{color:#ddd}
+.dialbutton{
+  border:0;
+  background:#16bd55;
+  color:white;
+  border-radius:30px;
+  padding:14px 35px;
+  font-size:17px;
+  cursor:pointer;
 }
-
-.balance small {
-  color: #557363;
+.homebar{
+  height:5px;
+  width:105px;
+  background:white;
+  border-radius:10px;
+  margin:15px auto 8px;
 }
-
-.balance h2 {
-  color: #078b43;
-  font-size: 30px;
-  margin-top: 7px;
+.demo{
+  color:#52745e;
+  font-size:12px;
+  margin-top:15px;
 }
-
-.menu-title {
-  font-weight: bold;
-  margin-bottom: 12px;
-  color: #333;
-}
-
-.menu-item {
-  border-bottom: 1px solid #e8e8e8;
-  padding: 12px 5px;
-  cursor: pointer;
-  font-size: 14px;
-  color: #333;
-}
-
-.menu-item:hover {
-  background: #e9f8ef;
-  color: #078b43;
-}
-
-.menu-item span {
-  color: #078b43;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.message {
-  background: #f0f8f3;
-  padding: 13px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  line-height: 1.7;
-  white-space: pre-line;
-  font-size: 14px;
-}
-
-.field {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #b8d9c3;
-  border-radius: 9px;
-  margin: 8px 0 13px;
-  font-size: 15px;
-  outline: none;
-}
-
-.field:focus {
-  border-color: #078b43;
-}
-
-.action {
-  background: #078b43;
-  color: white;
-  border: none;
-  border-radius: 9px;
-  padding: 13px;
-  width: 100%;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 9px;
-}
-
-.action:hover {
-  background: #056d35;
-}
-
-.back {
-  background: #e9eeee;
-  color: #333;
-}
-
-.dialer {
-  padding: 15px;
-  background: #fff;
-}
-
-.number {
-  font-size: 22px;
-  text-align: center;
-  padding: 12px;
-  width: 100%;
-  border: none;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 13px;
-  outline: none;
-}
-
-.call {
-  background: #078b43;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 35px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.cancel {
-  background: #e9eeee;
-  color: #333;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 25px;
-  cursor: pointer;
-  margin-left: 8px;
-}
-
-.footer {
-  padding: 12px;
-  font-size: 11px;
-  color: #888;
-}
-
-.home-button {
-  width: 90px;
-  height: 5px;
-  border-radius: 10px;
-  background: #555;
-  margin: 12px auto 3px;
-}
-
-.note {
-  color: #557363;
-  font-size: 12px;
-  margin-top: 18px;
-}
-
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<div class="container">
-
-  <div class="logo">ZAAD</div>
-  <div class="subtitle">Mobile Money Service</div>
+  <div class="logo">ZAAD SERVICE</div>
+  <div class="tagline">Your Mobile Money Service</div>
 
   <div class="phone">
-    <div class="speaker"></div>
-
     <div class="screen">
 
       <div class="status">
-        <span>ZAAD SIM</span>
-        <span>4G | ●●● | 100%</span>
+        <span>8:10 ☺</span>
+        <span>●●● WiFi 84%</span>
       </div>
 
-      <div class="screen-header">ZAAD SERVICE</div>
+      <div class="display" id="display"></div>
 
-      <div class="screen-content" id="content"></div>
-
-      <div class="dialer">
-        <input
-          class="number"
-          id="ussd"
-          value="*888#"
-          aria-label="USSD code"
-        >
-        <button class="call" onclick="dial()">📞 CALL</button>
-        <button class="cancel" onclick="reset()">CANCEL</button>
+      <div class="keypad" id="keypad">
+        <input class="dialinput" id="dialCode" value="*888#">
+        <button class="dialbutton" onclick="dial()">📞 Call</button>
       </div>
 
-      <div class="footer">ZAAD Mobile Demo</div>
+      <div class="buttons" id="buttons" style="display:none">
+        <button class="dismiss" onclick="dismiss()">Dismiss</button>
+        <button class="reply" onclick="reply()">Reply</button>
+      </div>
 
     </div>
-
-    <div class="home-button"></div>
+    <div class="homebar"></div>
   </div>
 
-  <div class="note">
-    ZAAD SERVICE DEMO • Mobile & Computer
-  </div>
-
+  <div class="demo">ZAAD SERVICES • DEMO VERSION</div>
 </div>
 
 <script>
 let balance = 100;
-let history = [];
-let currentPage = "home";
+let transactions = [];
+let page = "dial";
+let action = null;
+let data = {};
 
-const content = document.getElementById("content");
+const display = document.getElementById("display");
+const buttons = document.getElementById("buttons");
+const keypad = document.getElementById("keypad");
 
-function home() {
-  currentPage = "home";
+function promptScreen(message, placeholder, callback) {
+  page = "menu";
+  action = callback;
 
-  content.innerHTML = `
-    <div class="welcome">Welcome to ZAAD!</div>
+  keypad.style.display = "none";
+  buttons.style.display = "flex";
 
-    <div class="balance">
-      <small>Your Account Balance</small>
-      <h2>$${balance.toFixed(2)}</h2>
-    </div>
-
-    <div class="menu-title">Choose Your Service</div>
-
-    <div class="menu-item" onclick="sendMoney()">
-      <span>1.</span> 💸 Send Money
-    </div>
-
-    <div class="menu-item" onclick="withdraw()">
-      <span>2.</span> 💵 Withdraw Money
-    </div>
-
-    <div class="menu-item" onclick="checkBalance()">
-      <span>3.</span> 💰 Check Balance
-    </div>
-
-    <div class="menu-item" onclick="airtime()">
-      <span>4.</span> 📱 Buy Airtime
-    </div>
-
-    <div class="menu-item" onclick="miniStatement()">
-      <span>5.</span> 📄 Mini Statement
-    </div>
-
-    <div class="menu-item" onclick="reset()">
-      <span>0.</span> Exit
+  display.innerHTML = `
+    <div class="dialog">
+      <div>${message}</div>
+      <input id="answer" placeholder="${placeholder || 'Enter option'}"
+      autocomplete="off">
     </div>
   `;
+
+  document.getElementById("answer").focus();
+}
+
+function show(message) {
+  promptScreen(message, "Enter number", processMenu);
 }
 
 function dial() {
-  const code = document.getElementById("ussd").value.trim();
+  const code = document.getElementById("dialCode").value.trim();
 
   if(code === "*888#" || code === "*888") {
-    home();
+    mainMenu();
   } else {
-    content.innerHTML = `
-      <div class="message">
-        Invalid USSD code.
-        Please dial *888#.
-      </div>
-      <button class="action" onclick="home()">Try Again</button>
-    `;
+    alert("Invalid code. Please dial *888#");
   }
 }
 
-function sendMoney() {
-  currentPage = "send";
+function mainMenu() {
+  data = {};
+  show(
+`-- ZAAD SERVICES --
 
-  content.innerHTML = `
-    <div class="welcome">💸 Send Money</div>
-    <div class="message">Enter recipient phone number:</div>
-
-    <input class="field" id="phoneNumber"
-      placeholder="Enter phone number">
-
-    <input class="field" id="sendAmount"
-      type="number" min="0.01" step="0.01"
-      placeholder="Amount ($)">
-
-    <button class="action" onclick="confirmSend()">
-      Continue
-    </button>
-
-    <button class="action back" onclick="home()">Back</button>
-  `;
+1. Eeg Hadhaagaaga
+2. Lacag Dirid
+3. Lacag Labixid
+4. Ku iibso
+5. Itus Dhaqdhaqaaq
+6. E-Voucher (Recharge)
+7. Maareynta
+8. Darasalam Bank
+9. TAAJ
+00. Ka Bax`
+  );
 }
 
-function confirmSend() {
-  const phone = document.getElementById("phoneNumber").value.trim();
-  const amount = Number(document.getElementById("sendAmount").value);
+function processMenu() {
+  const value = document.getElementById("answer").value.trim();
 
-  if(!phone || !/^[0-9+]{7,15}$/.test(phone)) {
-    alert("Please enter a valid phone number.");
-    return;
-  }
+  switch(page) {
+    case "menu":
+      if(value === "1") balanceMenu();
+      else if(value === "2") sendMenu();
+      else if(value === "3") withdrawMenu();
+      else if(value === "4") buyMenu();
+      else if(value === "5") activityMenu();
+      else if(value === "6") voucherMenu();
+      else if(value === "7") managementMenu();
+      else if(value === "8") bankMenu();
+      else if(value === "9") taajMenu();
+      else if(value === "00") exitMenu();
+      else show("Doorasho khaldan.\n\n"+mainText());
+      break;
 
-  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
-    alert("Invalid amount or insufficient balance.");
-    return;
-  }
+    case "sendType":
+      if(value==="1") recipient();
+      else if(value==="2" || value==="3" || value==="4") {
+        promptScreen("Adeeggan waa demo oo u baahan isku-xir gaar ah.\n\n00. Ka Bax","00",()=>mainMenu());
+      } else show("Doorasho khaldan.");
+      break;
 
-  if(confirm(`Send $${amount.toFixed(2)} to ${phone}?`)) {
-    balance -= amount;
-    history.unshift(`Sent $${amount.toFixed(2)} to ${phone}`);
-    success("Money Sent Successfully!");
-  }
-}
-
-function withdraw() {
-  content.innerHTML = `
-    <div class="welcome">💵 Withdraw Money</div>
-
-    <div class="message">
-      Enter the amount you want to withdraw:
-    </div>
-
-    <input class="field" id="withdrawAmount"
-      type="number" min="0.01" step="0.01"
-      placeholder="Amount ($)">
-
-    <button class="action" onclick="confirmWithdraw()">
-      Withdraw
-    </button>
-
-    <button class="action back" onclick="home()">Back</button>
-  `;
-}
-
-function confirmWithdraw() {
-  const amount = Number(document.getElementById("withdrawAmount").value);
-
-  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
-    alert("Invalid amount or insufficient balance.");
-    return;
-  }
-
-  if(confirm(`Withdraw $${amount.toFixed(2)}?`)) {
-    balance -= amount;
-    history.unshift(`Withdraw $${amount.toFixed(2)}`);
-    success("Withdrawal Successful!");
-  }
-}
-
-function checkBalance() {
-  content.innerHTML = `
-    <div class="welcome">💰 Account Balance</div>
-
-    <div class="balance">
-      <small>Available Balance</small>
-      <h2>$${balance.toFixed(2)}</h2>
-    </div>
-
-    <button class="action" onclick="home()">Main Menu</button>
-  `;
-}
-
-function airtime() {
-  content.innerHTML = `
-    <div class="welcome">📱 Buy Airtime</div>
-
-    <input class="field" id="airPhone"
-      placeholder="Phone number">
-
-    <input class="field" id="airAmount"
-      type="number" min="0.01" step="0.01"
-      placeholder="Amount ($)">
-
-    <button class="action" onclick="buyAirtime()">
-      Buy Airtime
-    </button>
-
-    <button class="action back" onclick="home()">Back</button>
-  `;
-}
-
-function buyAirtime() {
-  const phone = document.getElementById("airPhone").value.trim();
-  const amount = Number(document.getElementById("airAmount").value);
-
-  if(!phone || !/^[0-9+]{7,15}$/.test(phone)) {
-    alert("Enter a valid phone number.");
-    return;
-  }
-
-  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
-    alert("Invalid amount or insufficient balance.");
-    return;
-  }
-
-  if(confirm(`Buy $${amount.toFixed(2)} airtime for ${phone}?`)) {
-    balance -= amount;
-    history.unshift(`Airtime $${amount.toFixed(2)} for ${phone}`);
-    success("Airtime Purchase Successful!");
-  }
-}
-
-function miniStatement() {
-  content.innerHTML = `
-    <div class="welcome">📄 Mini Statement</div>
-
-    <div class="message">
-      ${
-        history.length
-        ? history.map((item,i) => `${i+1}. ${item}`).join("\n")
-        : "No transactions yet."
+    case "recipient":
+      if(!/^[0-9+]{7,15}$/.test(value)) {
+        promptScreen("Lambarka telefoonka sax ma aha.\nFadlan mar kale geli.","Phone number",recipient);
+      } else {
+        data.phone=value;
+        amountSend();
       }
-    </div>
+      break;
 
-    <button class="action" onclick="home()">Main Menu</button>
-  `;
+    case "sendAmount":
+      if(!validAmount(value)) {
+        promptScreen("Lacagta aad gelisay sax ma aha.","Amount",amountSend);
+      } else {
+        data.amount=Number(value);
+        if(data.amount>balance) {
+          promptScreen("Hadhaagaagu kuma filna.\nHadhaaga: $"+balance.toFixed(2),"Amount",amountSend);
+        } else {
+          sendConfirm();
+        }
+      }
+      break;
+
+    case "sendConfirm":
+      if(value==="1") pinScreen("send");
+      else if(value==="2") mainMenu();
+      else show("Dooro 1 ama 2.");
+      break;
+
+    case "withdrawAmount":
+      if(!validAmount(value) || Number(value)>balance) {
+        promptScreen("Lacagta sax ma aha ama hadhaagu kuma filna.","Amount",withdrawMenu);
+      } else {
+        data.amount=Number(value);
+        withdrawConfirm();
+      }
+      break;
+
+    case "withdrawConfirm":
+      if(value==="1") pinScreen("withdraw");
+      else if(value==="2") mainMenu();
+      else show("Dooro 1 ama 2.");
+      break;
+
+    case "pin":
+      if(!/^[0-9]{4}$/.test(value)) {
+        promptScreen("Geli PIN demo ah oo 4 lambar ah.","Demo PIN",()=>pinScreen(data.operation));
+      } else finishTransaction();
+      break;
+
+    case "activity":
+      if(["1","2","3","4"].includes(value)) {
+        showActivity(value);
+      } else if(value==="00") mainMenu();
+      else show("Doorasho khaldan.");
+      break;
+
+    case "voucherCompany":
+      if(["1","2","3","4"].includes(value)) {
+        data.company=["Somtel","Telesom","Golis","Somnet"][Number(value)-1];
+        voucherCode();
+      } else if(value==="00") mainMenu();
+      else show("Doorasho khaldan.");
+      break;
+
+    case "voucherCode":
+      if(value.length<4) {
+        promptScreen("Voucher code-ku sax ma aha.","Voucher code",voucherCode);
+      } else {
+        transactions.unshift("E-Voucher: "+data.company);
+        promptScreen("GUUL!\nVoucher-ka waa la aqbalay.\nMahadsanid.","00",mainMenu);
+      }
+      break;
+
+    case "management":
+    case "bank":
+    case "taaj":
+    case "buy":
+      if(value==="00") mainMenu();
+      else show("Adeeggan waa demo.\n\n00. Ka Bax");
+      break;
+  }
 }
 
-function success(message) {
-  content.innerHTML = `
-    <div class="welcome">✅ ${message}</div>
-
-    <div class="message">
-      Your demo transaction has been processed.
-
-      Remaining Balance: $${balance.toFixed(2)}
-    </div>
-
-    <button class="action" onclick="home()">Main Menu</button>
-  `;
+function mainText() {
+  return "1. Eeg Hadhaagaaga\n2. Lacag Dirid\n3. Lacag Labixid\n4. Ku iibso\n5. Itus Dhaqdhaqaaq\n6. E-Voucher\n7. Maareynta\n8. Darasalam Bank\n9. TAAJ\n00. Ka Bax";
 }
 
-function reset() {
-  document.getElementById("ussd").value = "*888#";
-  home();
+function balanceMenu() {
+  promptScreen(
+`-- HADHAAGAAGA --
+
+Hadhaagaagu waa
+$${balance.toFixed(2)}
+
+1. Dib u laabashada
+00. Ka Bax`,
+"Enter option",
+() => {
+  const v=document.getElementById("answer").value.trim();
+  if(v==="1") mainMenu();
+  else if(v==="00") exitMenu();
+  else balanceMenu();
+  }
+);
 }
 
-home();
+function sendMenu() {
+  data={};
+  page="sendType";
+  promptScreen(
+`-- LACAG DIRID --
+
+1. ZAAD
+2. EVC Plus
+3. Darasalam Bank
+4. Kaarka Bangiga
+00. Ka Bax`,
+"Enter option",processMenu
+  );
+}
+
+function recipient() {
+  page="recipient";
+  promptScreen(
+`-- ZAAD LACAG DIRID --
+
+Geli Number-ka
+(e.g 0612345678)`,
+"Phone number",processMenu
+  );
+}
+
+function amountSend() {
+  page="sendAmount";
+  promptScreen(
+`-- ZAAD LACAG DIRID --
+
+Geli Lacagta
+(e.g 10)`,
+"Amount ($)",processMenu
+  );
+}
+
+function sendConfirm() {
+  page="sendConfirm";
+  promptScreen(
+`-- XAQIJI --
+
+U dir ${data.phone}
+Lacag: $${data.amount.toFixed(2)}
+
+1. Haa
+2. Maya`,
+"Enter option",processMenu
+  );
+}
+
+function withdrawMenu() {
+  data={};
+  page="withdrawAmount";
+  promptScreen(
+`-- LACAG LABIXID --
+
+Geli Lacagta
+(e.g 20)`,
+"Amount ($)",processMenu
+  );
+}
+
+function withdrawConfirm() {
+  page="withdrawConfirm";
+  promptScreen(
+`-- XAQIJI --
+
+Lacagta: $${data.amount.toFixed(2)}
+
+1. Haa
+2. Maya`,
+"Enter option",processMenu
+  );
+}
+
+function pinScreen(operation) {
+  data.operation=operation;
+  page="pin";
+  promptScreen(
+`-- ZAAD --
+
+Geli PIN demo ah.
+
+Ha isticmaalin PIN-kaaga dhabta ah.`,
+"4-digit Demo PIN",processMenu
+  );
+}
+
+function finishTransaction() {
+  if(data.operation==="send") {
+    balance-=data.amount;
+    transactions.unshift(
+      "Send Money: $"+data.amount.toFixed(2)+" to "+data.phone
+    );
+    promptScreen(
+`-- GUUL --
+
+Waxaad ugu dirtay
+${data.phone}
+$${data.amount.toFixed(2)}
+
+Hadhaagaagu waa $${balance.toFixed(2)}
+
+1. Menu
+00. Ka Bax`,
+"Enter option",()=>mainMenu()
+    );
+  } else {
+    balance-=data.amount;
+    transactions.unshift("Withdraw: $"+data.amount.toFixed(2));
+    promptScreen(
+`-- GUUL --
+
+Waxaad kala baxday
+$${data.amount.toFixed(2)}
+
+Hadhaagaagu waa $${balance.toFixed(2)}
+
+1. Menu
+00. Ka Bax`,
+"Enter option",()=>mainMenu()
+    );
+  }
+}
+
+function buyMenu() {
+  page="buy";
+  promptScreen(
+`-- KU IIBSO --
+
+Adeegga wax iibsiga
+wuxuu ku jiraa demo.
+
+00. Ka Bax`,
+"00",processMenu
+  );
+}
+
+function activityMenu() {
+  page="activity";
+  promptScreen(
+`-- ITUS DHAQDHAQAAQ --
+
+1. Maanta
+2. Shalay
+3. Todobaadkan
+4. Bishan
+00. Ka Bax`,
+"Enter option",processMenu
+  );
+}
+
+function showActivity(choice) {
+  const list=transactions.length
+    ? transactions.join("\n")
+    : "Wax dhaqdhaqaaq ah ma jiro.";
+
+  promptScreen(
+`-- DHAQDHAQAAQ --
+
+${list}
+
+Balance: $${balance.toFixed(2)}
+
+1. Menu
+00. Ka Bax`,
+"Enter option",()=>mainMenu()
+  );
+}
+
+function voucherMenu() {
+  page="voucherCompany";
+  promptScreen(
+`-- E-VOUCHER --
+
+1. Somtel
+2. Telesom
+3. Golis
+4. Somnet
+00. Ka Bax`,
+"Enter option",processMenu
+  );
+}
+
+function voucherCode() {
+  page="voucherCode";
+  promptScreen(
+`-- E-VOUCHER --
+
+Geli Voucher Code-ka
+Shirkadda: ${data.company}`,
+"Voucher code",processMenu
+  );
+}
+
+function managementMenu() {
+  page="management";
+  promptScreen(
+`-- MAAREYNTA --
+
+Adeegyada maamulka
+waxay ku jiraan demo.
+
+00. Ka Bax`,
+"00",processMenu
+  );
+}
+
+function bankMenu() {
+  page="bank";
+  promptScreen(
+`-- DARASALAM BANK --
+
+Adeegga bangiga
+wuxuu ku jiraa demo.
+
+00. Ka Bax`,
+"00",processMenu
+  );
+}
+
+function taajMenu() {
+  page="taaj";
+  promptScreen(
+`-- TAAJ --
+
+Adeegga TAAJ
+wuxuu ku jiraa demo.
+
+00. Ka Bax`,
+"00",processMenu
+  );
+}
+
+function exitMenu() {
+  page="dial";
+  action=null;
+  display.innerHTML=`
+    <div class="dialog">
+      <h3>-- KA BAX --</h3>
+      Mahadsanid!
+      Adeegyada ZAAD
+    </div>`;
+  buttons.style.display="none";
+  keypad.style.display="block";
+}
+
+function validAmount(value) {
+  const n=Number(value);
+  return value!=="" && Number.isFinite(n) && n>0;
+}
+
+function reply() {
+  if(action) action();
+}
+
+function dismiss() {
+  page="dial";
+  action=null;
+  buttons.style.display="none";
+  keypad.style.display="block";
+  display.innerHTML=`
+    <div class="dialog">
+      <h3>ZAAD SERVICES</h3>
+      Garaac *888# si aad u bilowdo.
+    </div>`;
+  document.getElementById("dialCode").value="*888#";
+}
+
+document.getElementById("dialCode").addEventListener("keydown",e=>{
+  if(e.key==="Enter") dial();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && page!=="dial") reply();
+});
+
+dismiss();
 </script>
-
 </body>
 </html>
