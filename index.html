@@ -1,926 +1,523 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#087b46">
-  <title>ZAAD Service | Mobile Money</title>
-
-  <style>
-    :root {
-      --green: #087b46;
-      --dark-green: #045b35;
-      --light-green: #e9f7ef;
-      --white: #ffffff;
-      --background: #f4f8f5;
-      --text: #18352a;
-      --muted: #718078;
-      --border: #e3ebe6;
-      --red: #d94b4b;
-      --shadow: 0 10px 30px rgba(5, 70, 40, .08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .header {
-      background: var(--white);
-      padding: 17px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      background: var(--green);
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 25px;
-      font-weight: bold;
-      box-shadow: 0 5px 14px rgba(8, 123, 70, .2);
-    }
-
-    .brand-name {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -1px;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .demo-badge {
-      color: var(--green);
-      background: var(--light-green);
-      padding: 9px 14px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    main {
-      width: min(1100px, 92%);
-      margin: 35px auto;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .login-card {
-      max-width: 440px;
-      margin: 45px auto;
-      padding: 35px;
-      background: white;
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .login-logo {
-      width: 70px;
-      height: 70px;
-      margin: 0 auto 17px;
-      background: var(--green);
-      color: white;
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      font-weight: bold;
-    }
-
-    .login-card h1 {
-      text-align: center;
-      font-size: 27px;
-      margin-bottom: 9px;
-    }
-
-    .login-card > p {
-      color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 27px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      outline: none;
-      background: #fbfdfb;
-    }
-
-    .field input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(8, 123, 70, .08);
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 11px;
-      background: var(--green);
-      color: white;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .primary-btn:hover {
-      background: var(--dark-green);
-      transform: translateY(-1px);
-    }
-
-    .designer-credit {
-      color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-      margin-top: 22px;
-    }
-
-    .dashboard-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    .dashboard-top h1 {
-      font-size: 25px;
-      margin-bottom: 7px;
-    }
-
-    .dashboard-top p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .logout-btn {
-      border: 1px solid #f0dada;
-      color: var(--red);
-      background: white;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: bold;
-    }
-
-    .balance-card {
-      padding: 30px;
-      color: white;
-      border-radius: 22px;
-      background: linear-gradient(125deg, #087b46, #034e31);
-      box-shadow: 0 12px 28px rgba(8, 123, 70, .2);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 30px;
-    }
-
-    .balance-card::after {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border: 35px solid rgba(255,255,255,.07);
-      border-radius: 50%;
-      right: -45px;
-      top: -65px;
-    }
-
-    .balance-label {
-      font-size: 14px;
-      opacity: .85;
-    }
-
-    .balance-amount {
-      font-size: clamp(32px, 6vw, 43px);
-      font-weight: 800;
-      margin: 15px 0;
-    }
-
-    .balance-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
-      opacity: .85;
-    }
-
-    .section-title {
-      font-size: 21px;
-      margin-bottom: 17px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-
-    .service-btn {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 23px 10px;
-      color: var(--text);
-      box-shadow: 0 4px 14px rgba(0,0,0,.025);
-      transition: .2s;
-    }
-
-    .service-btn:hover {
-      border-color: var(--green);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .service-icon {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 13px;
-      background: var(--light-green);
-      border-radius: 16px;
-      font-size: 25px;
-    }
-
-    .service-btn strong {
-      font-size: 13px;
-      display: block;
-    }
-
-    .panel {
-      background: white;
-      padding: 27px;
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      box-shadow: var(--shadow);
-      margin-bottom: 25px;
-    }
-
-    .panel h2 {
-      margin-bottom: 20px;
-      font-size: 21px;
-    }
-
-    .back-btn {
-      border: none;
-      background: var(--light-green);
-      color: var(--green);
-      padding: 10px 15px;
-      border-radius: 9px;
-      font-weight: bold;
-      margin-bottom: 20px;
-    }
-
-    .notice {
-      padding: 13px;
-      border-radius: 10px;
-      background: var(--light-green);
-      color: var(--dark-green);
-      font-size: 13px;
-      margin-top: 15px;
-      line-height: 1.5;
-    }
-
-    .transaction {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    .transaction:last-child {
-      border-bottom: none;
-    }
-
-    .transaction small {
-      display: block;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .positive {
-      color: var(--green);
-      font-weight: bold;
-    }
-
-    .negative {
-      color: var(--red);
-      font-weight: bold;
-    }
-
-    .quick-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-
-    .info-card {
-      background: white;
-      padding: 19px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .info-card strong {
-      font-size: 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      background: white;
-      margin-top: 45px;
-    }
-
-    @media (max-width: 700px) {
-      .header {
-        padding: 14px 4%;
-      }
-
-      .brand-name {
-        font-size: 21px;
-      }
-
-      main {
-        margin: 25px auto;
-      }
-
-      .services {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 11px;
-      }
-
-      .service-btn {
-        padding: 19px 8px;
-      }
-
-      .balance-card {
-        padding: 24px;
-      }
-
-      .login-card {
-        margin: 20px auto;
-        padding: 25px 20px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .demo-badge {
-        font-size: 10px;
-        padding: 7px 9px;
-      }
-
-      .brand-icon {
-        width: 40px;
-        height: 40px;
-      }
-
-      .dashboard-top h1 {
-        font-size: 21px;
-      }
-
-      .panel {
-        padding: 19px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAAD Service</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#e8f7ed,#c8e9d3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.logo {
+  color: #078b43;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #557363;
+  margin-bottom: 20px;
+}
+
+.phone {
+  background: #151515;
+  padding: 13px;
+  border-radius: 38px;
+  box-shadow: 0 20px 50px #0004;
+  max-width: 340px;
+  margin: auto;
+}
+
+.speaker {
+  width: 75px;
+  height: 7px;
+  background: #555;
+  border-radius: 20px;
+  margin: 3px auto 13px;
+}
+
+.screen {
+  background: #fff;
+  min-height: 480px;
+  border-radius: 25px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.status {
+  background: #078b43;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.screen-header {
+  padding: 18px;
+  color: #078b43;
+  font-weight: bold;
+  font-size: 23px;
+}
+
+.screen-content {
+  padding: 18px;
+  text-align: left;
+  flex: 1;
+}
+
+.welcome {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #087d3e;
+}
+
+.balance {
+  background: #e9f8ef;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.balance small {
+  color: #557363;
+}
+
+.balance h2 {
+  color: #078b43;
+  font-size: 30px;
+  margin-top: 7px;
+}
+
+.menu-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.menu-item {
+  border-bottom: 1px solid #e8e8e8;
+  padding: 12px 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+.menu-item:hover {
+  background: #e9f8ef;
+  color: #078b43;
+}
+
+.menu-item span {
+  color: #078b43;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.message {
+  background: #f0f8f3;
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  line-height: 1.7;
+  white-space: pre-line;
+  font-size: 14px;
+}
+
+.field {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b8d9c3;
+  border-radius: 9px;
+  margin: 8px 0 13px;
+  font-size: 15px;
+  outline: none;
+}
+
+.field:focus {
+  border-color: #078b43;
+}
+
+.action {
+  background: #078b43;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.action:hover {
+  background: #056d35;
+}
+
+.back {
+  background: #e9eeee;
+  color: #333;
+}
+
+.dialer {
+  padding: 15px;
+  background: #fff;
+}
+
+.number {
+  font-size: 22px;
+  text-align: center;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 13px;
+  outline: none;
+}
+
+.call {
+  background: #078b43;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 35px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cancel {
+  background: #e9eeee;
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.footer {
+  padding: 12px;
+  font-size: 11px;
+  color: #888;
+}
+
+.home-button {
+  width: 90px;
+  height: 5px;
+  border-radius: 10px;
+  background: #555;
+  margin: 12px auto 3px;
+}
+
+.note {
+  color: #557363;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+</style>
 </head>
 
 <body>
 
-  <header class="header">
-    <div class="brand">
-      <div class="brand-icon">Z</div>
-      <div>
-        <div class="brand-name">ZAAD Service</div>
-        <div class="brand-subtitle">Mobile Money Service</div>
+<div class="container">
+
+  <div class="logo">ZAAD</div>
+  <div class="subtitle">Mobile Money Service</div>
+
+  <div class="phone">
+    <div class="speaker"></div>
+
+    <div class="screen">
+
+      <div class="status">
+        <span>ZAAD SIM</span>
+        <span>4G | ●●● | 100%</span>
       </div>
+
+      <div class="screen-header">ZAAD SERVICE</div>
+
+      <div class="screen-content" id="content"></div>
+
+      <div class="dialer">
+        <input
+          class="number"
+          id="ussd"
+          value="*888#"
+          aria-label="USSD code"
+        >
+        <button class="call" onclick="dial()">📞 CALL</button>
+        <button class="cancel" onclick="reset()">CANCEL</button>
+      </div>
+
+      <div class="footer">ZAAD Mobile Demo</div>
+
     </div>
-    <div class="demo-badge">● DEMO SERVICE</div>
-  </header>
 
-  <main>
+    <div class="home-button"></div>
+  </div>
 
-    <!-- LOGIN PAGE -->
-    <section id="loginPage" class="login-card">
-      <div class="login-logo">Z</div>
-      <h1>Welcome to ZAAD</h1>
-      <p>Login to your ZAAD Service demo account and explore the services.</p>
+  <div class="note">
+    ZAAD SERVICE DEMO • Mobile & Computer
+  </div>
 
-      <form onsubmit="login(event)">
-        <div class="field">
-          <label for="phone">Mobile Number</label>
-          <input
-            id="phone"
-            type="tel"
-            placeholder="Enter your phone number"
-            required
-            autocomplete="tel"
-          >
-        </div>
+</div>
 
-        <div class="field">
-          <label for="pin">Your 4-Digit PIN</label>
-          <input
-            id="pin"
-            type="password"
-            placeholder="Enter 4-digit PIN"
-            inputmode="numeric"
-            maxlength="4"
-            pattern="[0-9]{4}"
-            required
-          >
-        </div>
+<script>
+let balance = 100;
+let history = [];
+let currentPage = "home";
 
-        <button class="primary-btn" type="submit">Login to ZAAD →</button>
-      </form>
+const content = document.getElementById("content");
 
-      <p class="designer-credit">Designed by Zakia ❤️</p>
-    </section>
+function home() {
+  currentPage = "home";
 
-    <!-- DASHBOARD -->
-    <section id="dashboard" class="hidden">
+  content.innerHTML = `
+    <div class="welcome">Welcome to ZAAD!</div>
 
-      <div class="dashboard-top">
-        <div>
-          <h1 id="welcome">Welcome!</h1>
-          <p>Your ZAAD Service dashboard</p>
-        </div>
-        <button class="logout-btn" onclick="logout()">Logout ↗</button>
+    <div class="balance">
+      <small>Your Account Balance</small>
+      <h2>$${balance.toFixed(2)}</h2>
+    </div>
+
+    <div class="menu-title">Choose Your Service</div>
+
+    <div class="menu-item" onclick="sendMoney()">
+      <span>1.</span> 💸 Send Money
+    </div>
+
+    <div class="menu-item" onclick="withdraw()">
+      <span>2.</span> 💵 Withdraw Money
+    </div>
+
+    <div class="menu-item" onclick="checkBalance()">
+      <span>3.</span> 💰 Check Balance
+    </div>
+
+    <div class="menu-item" onclick="airtime()">
+      <span>4.</span> 📱 Buy Airtime
+    </div>
+
+    <div class="menu-item" onclick="miniStatement()">
+      <span>5.</span> 📄 Mini Statement
+    </div>
+
+    <div class="menu-item" onclick="reset()">
+      <span>0.</span> Exit
+    </div>
+  `;
+}
+
+function dial() {
+  const code = document.getElementById("ussd").value.trim();
+
+  if(code === "*888#" || code === "*888") {
+    home();
+  } else {
+    content.innerHTML = `
+      <div class="message">
+        Invalid USSD code.
+        Please dial *888#.
       </div>
+      <button class="action" onclick="home()">Try Again</button>
+    `;
+  }
+}
 
-      <div class="balance-card">
-        <div class="balance-label">Your Account Balance</div>
-        <div class="balance-amount" id="balance">$100.00</div>
-        <div class="balance-footer">
-          <span>ZAAD DEMO ACCOUNT</span>
-          <span id="balanceDetails">Available Balance</span>
-        </div>
-      </div>
+function sendMoney() {
+  currentPage = "send";
 
-      <div class="quick-info">
-        <div class="info-card">
-          <p>Account Status</p>
-          <strong style="color:var(--green)">● Active Demo</strong>
-        </div>
-        <div class="info-card">
-          <p>Transactions</p>
-          <strong id="transactionCount">0</strong>
-        </div>
-      </div>
+  content.innerHTML = `
+    <div class="welcome">💸 Send Money</div>
+    <div class="message">Enter recipient phone number:</div>
 
-      <h2 class="section-title">Choose Your Service</h2>
+    <input class="field" id="phoneNumber"
+      placeholder="Enter phone number">
 
-      <div class="services">
-        <button class="service-btn" onclick="openService('check')">
-          <span class="service-icon">💰</span>
-          <strong>Check Balance</strong>
-        </button>
+    <input class="field" id="sendAmount"
+      type="number" min="0.01" step="0.01"
+      placeholder="Amount ($)">
 
-        <button class="service-btn" onclick="openService('send')">
-          <span class="service-icon">📤</span>
-          <strong>Send Money</strong>
-        </button>
+    <button class="action" onclick="confirmSend()">
+      Continue
+    </button>
 
-        <button class="service-btn" onclick="openService('receive')">
-          <span class="service-icon">📥</span>
-          <strong>Receive Money</strong>
-        </button>
+    <button class="action back" onclick="home()">Back</button>
+  `;
+}
 
-        <button class="service-btn" onclick="openService('airtime')">
-          <span class="service-icon">📱</span>
-          <strong>Buy Airtime</strong>
-        </button>
+function confirmSend() {
+  const phone = document.getElementById("phoneNumber").value.trim();
+  const amount = Number(document.getElementById("sendAmount").value);
 
-        <button class="service-btn" onclick="openService('history')">
-          <span class="service-icon">📋</span>
-          <strong>Transaction History</strong>
-        </button>
+  if(!phone || !/^[0-9+]{7,15}$/.test(phone)) {
+    alert("Please enter a valid phone number.");
+    return;
+  }
 
-        <button class="service-btn" onclick="openService('other')">
-          <span class="service-icon">⚙️</span>
-          <strong>Other Services</strong>
-        </button>
+  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
+    alert("Invalid amount or insufficient balance.");
+    return;
+  }
 
-        <button class="service-btn" onclick="openService('support')">
-          <span class="service-icon">🎧</span>
-          <strong>Customer Service</strong>
-        </button>
+  if(confirm(`Send $${amount.toFixed(2)} to ${phone}?`)) {
+    balance -= amount;
+    history.unshift(`Sent $${amount.toFixed(2)} to ${phone}`);
+    success("Money Sent Successfully!");
+  }
+}
 
-        <button class="service-btn" onclick="openService('about')">
-          <span class="service-icon">ℹ️</span>
-          <strong>About ZAAD</strong>
-        </button>
-      </div>
+function withdraw() {
+  content.innerHTML = `
+    <div class="welcome">💵 Withdraw Money</div>
 
-      <!-- SERVICE PANELS -->
-      <section id="servicePanel" class="panel hidden">
-        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
-        <div id="serviceContent"></div>
-      </section>
+    <div class="message">
+      Enter the amount you want to withdraw:
+    </div>
 
-      <p class="designer-credit">Designed by Zakia ❤️</p>
-    </section>
+    <input class="field" id="withdrawAmount"
+      type="number" min="0.01" step="0.01"
+      placeholder="Amount ($)">
 
-  </main>
+    <button class="action" onclick="confirmWithdraw()">
+      Withdraw
+    </button>
 
-  <footer>
-    <strong>ZAAD Service</strong> · Mobile Money Demo App
-    <br><br>
-    Designed with ❤️ by Zakia
-    <br><br>
-    <small>Demo only — Not connected to the official ZAAD payment system.</small>
-  </footer>
+    <button class="action back" onclick="home()">Back</button>
+  `;
+}
 
-  <script>
-    let balance = Number(localStorage.getItem("zaadBalance") ?? 100);
-    let transactions = JSON.parse(
-      localStorage.getItem("zaadTransactions") || "[]"
-    );
+function confirmWithdraw() {
+  const amount = Number(document.getElementById("withdrawAmount").value);
 
-    let currentPhone = "";
+  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
+    alert("Invalid amount or insufficient balance.");
+    return;
+  }
 
-    function saveData() {
-      localStorage.setItem("zaadBalance", balance);
-      localStorage.setItem("zaadTransactions", JSON.stringify(transactions));
-    }
+  if(confirm(`Withdraw $${amount.toFixed(2)}?`)) {
+    balance -= amount;
+    history.unshift(`Withdraw $${amount.toFixed(2)}`);
+    success("Withdrawal Successful!");
+  }
+}
 
-    function updateBalance() {
-      document.getElementById("balance").textContent =
-        "$" + balance.toFixed(2);
+function checkBalance() {
+  content.innerHTML = `
+    <div class="welcome">💰 Account Balance</div>
 
-      document.getElementById("transactionCount").textContent =
-        transactions.length;
-    }
+    <div class="balance">
+      <small>Available Balance</small>
+      <h2>$${balance.toFixed(2)}</h2>
+    </div>
 
-    function login(event) {
-      event.preventDefault();
+    <button class="action" onclick="home()">Main Menu</button>
+  `;
+}
 
-      const phone = document.getElementById("phone").value.trim();
-      const pin = document.getElementById("pin").value.trim();
+function airtime() {
+  content.innerHTML = `
+    <div class="welcome">📱 Buy Airtime</div>
 
-      if (!phone || !/^[0-9]{4}$/.test(pin)) {
-        alert("Please enter your phone number and a 4-digit PIN.");
-        return;
+    <input class="field" id="airPhone"
+      placeholder="Phone number">
+
+    <input class="field" id="airAmount"
+      type="number" min="0.01" step="0.01"
+      placeholder="Amount ($)">
+
+    <button class="action" onclick="buyAirtime()">
+      Buy Airtime
+    </button>
+
+    <button class="action back" onclick="home()">Back</button>
+  `;
+}
+
+function buyAirtime() {
+  const phone = document.getElementById("airPhone").value.trim();
+  const amount = Number(document.getElementById("airAmount").value);
+
+  if(!phone || !/^[0-9+]{7,15}$/.test(phone)) {
+    alert("Enter a valid phone number.");
+    return;
+  }
+
+  if(!Number.isFinite(amount) || amount <= 0 || amount > balance) {
+    alert("Invalid amount or insufficient balance.");
+    return;
+  }
+
+  if(confirm(`Buy $${amount.toFixed(2)} airtime for ${phone}?`)) {
+    balance -= amount;
+    history.unshift(`Airtime $${amount.toFixed(2)} for ${phone}`);
+    success("Airtime Purchase Successful!");
+  }
+}
+
+function miniStatement() {
+  content.innerHTML = `
+    <div class="welcome">📄 Mini Statement</div>
+
+    <div class="message">
+      ${
+        history.length
+        ? history.map((item,i) => `${i+1}. ${item}`).join("\n")
+        : "No transactions yet."
       }
+    </div>
 
-      currentPhone = phone;
+    <button class="action" onclick="home()">Main Menu</button>
+  `;
+}
 
-      document.getElementById("welcome").textContent =
-        "Welcome, " + phone + "!";
+function success(message) {
+  content.innerHTML = `
+    <div class="welcome">✅ ${message}</div>
 
-      document.getElementById("loginPage").classList.add("hidden");
-      document.getElementById("dashboard").classList.remove("hidden");
+    <div class="message">
+      Your demo transaction has been processed.
 
-      updateBalance();
-    }
+      Remaining Balance: $${balance.toFixed(2)}
+    </div>
 
-    function logout() {
-      document.getElementById("dashboard").classList.add("hidden");
-      document.getElementById("loginPage").classList.remove("hidden");
-      document.getElementById("pin").value = "";
-      document.getElementById("phone").value = "";
-      currentPhone = "";
-      goBack();
-    }
+    <button class="action" onclick="home()">Main Menu</button>
+  `;
+}
 
-    function openService(service) {
-      const panel = document.getElementById("servicePanel");
-      const content = document.getElementById("serviceContent");
+function reset() {
+  document.getElementById("ussd").value = "*888#";
+  home();
+}
 
-      panel.classList.remove("hidden");
-
-      const forms = {
-        check: `
-          <h2>💰 Check Balance</h2>
-          <p>Your available demo balance is:</p>
-          <h1 style="color:var(--green);margin:20px 0">
-            $${balance.toFixed(2)}
-          </h1>
-          <div class="notice">This is your simulated account balance.</div>
-        `,
-
-        send: `
-          <h2>📤 Send Money</h2>
-          <form onsubmit="sendMoney(event)">
-            <div class="field">
-              <label>Receiver Phone Number</label>
-              <input id="receiver" type="tel" placeholder="Enter receiver number" required>
-            </div>
-            <div class="field">
-              <label>Amount ($)</label>
-              <input id="sendAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
-            </div>
-            <button class="primary-btn" type="submit">Send Demo Money</button>
-          </form>
-          <div class="notice">Demo simulation only. No real money will be transferred.</div>
-        `,
-
-        receive: `
-          <h2>📥 Receive Money</h2>
-          <form onsubmit="receiveMoney(event)">
-            <div class="field">
-              <label>Sender Phone Number</label>
-              <input id="sender" type="tel" placeholder="Enter sender number" required>
-            </div>
-            <div class="field">
-              <label>Amount ($)</label>
-              <input id="receiveAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
-            </div>
-            <button class="primary-btn" type="submit">Receive Demo Money</button>
-          </form>
-          <div class="notice">This adds simulated money to your demo balance.</div>
-        `,
-
-        airtime: `
-          <h2>📱 Buy Airtime</h2>
-          <form onsubmit="buyAirtime(event)">
-            <div class="field">
-              <label>Mobile Number</label>
-              <input id="airtimePhone" type="tel" placeholder="Enter mobile number" required>
-            </div>
-            <div class="field">
-              <label>Amount ($)</label>
-              <input id="airtimeAmount" type="number" min="0.01" step="0.01" placeholder="Enter airtime amount" required>
-            </div>
-            <button class="primary-btn" type="submit">Buy Demo Airtime</button>
-          </form>
-          <div class="notice">Airtime purchase is simulated. No actual airtime is sent.</div>
-        `,
-
-        history: `
-          <h2>📋 Transaction History</h2>
-          <div id="historyList"></div>
-        `,
-
-        other: `
-          <h2>⚙️ Other Services</h2>
-          <div class="notice">More services can be added here in future versions.</div>
-          <p style="margin-top:18px">• Account information</p>
-          <p style="margin-top:12px">• Demo service settings</p>
-          <p style="margin-top:12px">• Help and support</p>
-        `,
-
-        support: `
-          <h2>🎧 Customer Service</h2>
-          <p>Send us a message about this demo application.</p>
-          <form onsubmit="sendSupport(event)">
-            <div class="field" style="margin-top:20px">
-              <label>Your Message</label>
-              <input id="supportMessage" type="text" placeholder="Write your message..." required>
-            </div>
-            <button class="primary-btn" type="submit">Submit Message</button>
-          </form>
-          <div class="notice">This demo does not send messages to an actual support team.</div>
-        `,
-
-        about: `
-          <h2>ℹ️ About ZAAD Service</h2>
-          <p>Welcome to ZAAD Service Demo App.</p>
-          <div class="notice">
-            This is an educational front-end project designed by Zakia.
-            It demonstrates how a mobile money dashboard can look and work.
-            It is not the official ZAAD application.
-          </div>
-        `
-      };
-
-      content.innerHTML = forms[service] || "<h2>Service not found</h2>";
-
-      if (service === "history") {
-        displayHistory();
-      }
-
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function goBack() {
-      document.getElementById("servicePanel").classList.add("hidden");
-    }
-
-    function validAmount(amount) {
-      return Number.isFinite(amount) && amount > 0;
-    }
-
-    function addTransaction(type, details, amount, direction) {
-      transactions.unshift({
-        type,
-        details,
-        amount,
-        direction,
-        date: new Date().toLocaleString()
-      });
-
-      saveData();
-      updateBalance();
-    }
-
-    function sendMoney(event) {
-      event.preventDefault();
-
-      const receiver = document.getElementById("receiver").value.trim();
-      const amount = Number(document.getElementById("sendAmount").value);
-
-      if (!validAmount(amount)) {
-        alert("Enter a valid amount.");
-        return;
-      }
-
-      if (amount > balance) {
-        alert("Insufficient demo balance!");
-        return;
-      }
-
-      balance -= amount;
-
-      addTransaction(
-        "Send Money",
-        "To: " + receiver,
-        amount,
-        "out"
-      );
-
-      alert("Demo transfer successful!");
-      updateBalance();
-      openService("check");
-    }
-
-    function receiveMoney(event) {
-      event.preventDefault();
-
-      const sender = document.getElementById("sender").value.trim();
-      const amount = Number(document.getElementById("receiveAmount").value);
-
-      if (!validAmount(amount)) {
-        alert("Enter a valid amount.");
-        return;
-      }
-
-      balance += amount;
-
-      addTransaction(
-        "Receive Money",
-        "From: " + sender,
-        amount,
-        "in"
-      );
-
-      alert("Demo money received successfully!");
-      updateBalance();
-      openService("check");
-    }
-
-    function buyAirtime(event) {
-      event.preventDefault();
-
-      const phone = document.getElementById("airtimePhone").value.trim();
-      const amount = Number(document.getElementById("airtimeAmount").value);
-
-      if (!validAmount(amount)) {
-        alert("Enter a valid amount.");
-        return;
-      }
-
-      if (amount > balance) {
-        alert("Insufficient demo balance!");
-        return;
-      }
-
-      balance -= amount;
-
-      addTransaction(
-        "Buy Airtime",
-        "Number: " + phone,
-        amount,
-        "out"
-      );
-
-      alert("Demo airtime purchase successful!");
-      updateBalance();
-      openService("check");
-    }
-
-    function displayHistory() {
-      const list = document.getElementById("historyList");
-
-      if (!list) return;
-
-      if (transactions.length === 0) {
-        list.innerHTML =
-          '<p style="color:var(--muted)">No transactions yet.</p>';
-        return;
-      }
-
-      list.innerHTML = transactions.map(item => `
-        <div class="transaction">
-          <div>
-            <strong>${escapeHTML(item.type)}</strong>
-            <small>${escapeHTML(item.details)}</small>
-            <small>${escapeHTML(item.date)}</small>
-          </div>
-          <span class="${item.direction === "in" ? "positive" : "negative"}">
-            ${item.direction === "in" ? "+" : "-"}$${Number(item.amount).toFixed(2)}
-          </span>
-        </div>
-      `).join("");
-    }
-
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
-
-    function sendSupport(event) {
-      event.preventDefault();
-
-      const message =
-        document.getElementById("supportMessage").value.trim();
-
-      if (!message) {
-        alert("Please write a message.");
-        return;
-      }
-
-      alert("Thank you! Your demo message has been recorded on this screen.");
-      document.getElementById("supportMessage").value = "";
-    }
-
-    updateBalance();
-  </script>
+home();
+</script>
 
 </body>
 </html>
-</body>
-</htm
